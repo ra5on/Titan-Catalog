@@ -1,0 +1,84 @@
+name: Murmur auf Deutsch
+on:
+  schedule:
+    # Once a day, after Umbrel's usual release hours
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['murmur-de/**', 'scripts/murmur-de.mjs', '.github/workflows/murmur-de.yml']
+permissions:
+  contents: write
+  packages: write
+concurrency:
+  group: murmur-de
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Read the Murmur version Umbrel ships
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth 1 --filter=blob:none --sparse https://github.com/getumbrel/umbrel-apps.git "$RUNNER_TEMP/umbrel-apps"
+          git -C "$RUNNER_TEMP/umbrel-apps" sparse-checkout set murmur
+          official="$RUNNER_TEMP/umbrel-apps/murmur"
+          version=$(sed -n 's/^version: *"\{0,1\}\([0-9][0-9.]*\)"\{0,1\} *$/\1/p' "$official/umbrel-app.yml")
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "OFFICIAL=$official" >> "$GITHUB_ENV"
+          echo "UPSTREAM=$version" >> "$GITHUB_ENV"
+      - name: Decide whether to build
+        id: plan
+        run: |
+          npm --prefix murmur-de ci --no-audit --no-fund
+          node scripts/murmur-de.mjs plan "$UPSTREAM" | tee -a "$GITHUB_OUTPUT"
+      - name: Add the German layer to Murmur's source
+        if: steps.plan.outputs.build == 'true'
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth 1 --branch "v$UPSTREAM" https://github.com/getumbrel/murmur.git "$RUNNER_TEMP/murmur"
+          # The release Umbrel ships must be the one built from this tag
+          grep -q "ghcr.io/getumbrel/murmur:v$UPSTREAM@" "$OFFICIAL/docker-compose.yml"
+          node murmur-de/inject.mjs "$RUNNER_TEMP/murmur"
+          node scripts/murmur-de.mjs coverage "$RUNNER_TEMP/murmur" "$GITHUB_STEP_SUMMARY"
+      - uses: docker/setup-qemu-action@v3
+        if: steps.plan.outputs.build == 'true'
+      - uses: docker/setup-buildx-action@v3
+        if: steps.plan.outputs.build == 'true'
+      - uses: docker/login-action@v3
+        if: steps.plan.outputs.build == 'true'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - name: Build the German image
+        id: image
+        if: steps.plan.outputs.build == 'true'
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ runner.temp }}/murmur
+          platforms: linux/amd64,linux/arm64
+          push: true
+          provenance: false
+          tags: ghcr.io/ra5on/murmur-de:${{ steps.plan.outputs.tag }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.description=Murmur von Umbrel mit deutscher Oberfläche für Titan
+            org.opencontainers.image.licenses=MIT
+      - name: Put the new version in the catalog
+        if: steps.plan.outputs.build == 'true'
+        env:
+          DIGEST: ${{ steps.image.outputs.digest }}
+          TAG: ${{ steps.plan.outputs.tag }}
+        run: |
+          set -euo pipefail
+          node scripts/murmur-de.mjs catalog "$OFFICIAL" "ghcr.io/ra5on/murmur-de:$TAG@$DIGEST" "$UPSTREAM"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add murmur murmur-de/state.json murmur-de/missing.json
+          git commit --quiet -m "Murmur $TAG"
+          git push --quiet origin HEAD:main

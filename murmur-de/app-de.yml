@@ -1,0 +1,42 @@
+# German store texts for Murmur in the Titan catalog. The rest of the manifest comes from Umbrel's.
+tagline: Ein schönes Zuhause für deine Hermes-Agenten, auf Deutsch
+description: >-
+  Murmur ist ein ruhiges, schönes Zuhause für deine Hermes-Agenten. Öffne es auf dem Smartphone oder Computer und sprich einfach los. Hermes ist schon eingebaut, du musst nichts weiter installieren.
+
+
+  Du nutzt bereits die App Hermes Agent? Murmur findet sie auf deinem Titan und bietet an, sie zu verwenden. Deine Agenten, Chats und Modelle bleiben, wo sie sind, und was du in Murmur beginnst, erscheint auch in Hermes.
+
+
+  Jeder Agent ist eine kleine Figur mit eigenem Namen, eigener Farbe und eigener Persönlichkeit. Chatte mit einem oder bring mehrere in einer Gruppe zusammen. Antworten erscheinen, während sie geschrieben werden. Du siehst, wie deine Agenten ihren Plan abhaken, während sie im Web suchen, Dateien lesen und Befehle ausführen, und sie fragen nach, bevor etwas Wichtiges passiert.
+
+
+  Leg Murmur auf den Home-Bildschirm deines Smartphones, dann fühlt es sich wie eine eigene App an. Für macOS, Windows und Linux gibt es außerdem eine Desktop-App.
+
+
+  ## Höhepunkte
+
+    - **Sprich mit deinen Agenten** – schnelle, ruhige Chats, die auf jedem Bildschirm gut aussehen, hell oder dunkel.
+
+    - **Ein Modell auf deinem Titan** – Murmur wählt ein Modell, das zum Arbeitsspeicher deines Titans passt, und richtet es mit einem Tippen ein, damit deine Agenten privat arbeiten. Oder melde dich mit ChatGPT an oder nutze einen API-Schlüssel.
+
+    - **Agenten in Sekunden** – beginne mit Rechercheur, Autor, Planer, Programmierer, Coach oder Koch, oder erstelle eigene mit eigener Farbe und eigenem Modell.
+
+    - **Gruppenchats** – setz mehrere Agenten in eine Unterhaltung und lass sie zusammenarbeiten. Erwähne einen mit @, um nur ihn zu fragen.
+
+    - **Du behältst die Kontrolle** – verfolge jeden Schritt deiner Agenten und stimme zu, bevor sich etwas ändert.
+
+    - **Verbinde deine Apps** – gib einem Agenten mit einem Tippen Zugriff auf Notion, Linear, Todoist und mehr, oder lass ihn deinen Titan selbst verwalten.
+
+    - **WhatsApp und Telegram** – scanne einen Code, um deinen Agenten über WhatsApp zu schreiben, oder richte Telegram in einer Minute ein.
+
+    - **Routinen und Gedächtnis** – plane ein Morgenbriefing und sieh nach, was sich jeder Agent merkt.
+
+    - **Mehr als ein Hermes** – füge einen Hermes auf einem anderen Computer hinzu, und alle Agenten stehen in einer Liste, ohne Umschalten.
+
+
+  Ruf deine Agenten an und sprich laut mit ihnen, mit Stimmen auf deinem Titan, über deinen ChatGPT-Tarif oder von OpenAI oder ElevenLabs. Anrufe brauchen eine sichere Verbindung, deshalb öffnet sich Murmur beim Start über HTTPS neu. Vorlesen funktioniert überall.
+
+
+  Diese Fassung ist Murmur von Umbrel mit einer deutschen Oberfläche von Titan. Texte, die neu hinzukommen, erscheinen auf Englisch, bis sie übersetzt sind. Was du und deine Agenten schreiben, bleibt unverändert.
+releaseNotes: >-
+  Murmur {version} von Umbrel mit deutscher Oberfläche von Titan. Deine Agenten, Chats, Erinnerungen und Einstellungen bleiben erhalten.
