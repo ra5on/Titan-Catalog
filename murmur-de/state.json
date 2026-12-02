@@ -1,0 +1,7 @@
+{
+  "upstream": "0.15.4",
+  "translation": "e89b0ddea4e1",
+  "revision": 1,
+  "version": "0.15.4-de.1",
+  "image": "ghcr.io/ra5on/murmur-de:0.15.4-de.1@sha256:fe9935b1105fce74431d1ae081235d697cdccdc11e6391acf4be29d6b0eed838"
+}
