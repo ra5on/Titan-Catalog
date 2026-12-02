@@ -4,7 +4,7 @@
 import catalog from './de.json'
 
 type Catalog = {exact: Record<string, string>; patterns: Array<[string, string]>}
-const {exact, patterns} = catalog as Catalog
+const {exact, patterns} = catalog as unknown as Catalog
 const words = new Map(Object.entries(exact))
 // "{0} is thinking" matches any text in place of {0}, which the German text places with the same marker
 const templates = patterns.map(([english, german]) => {
