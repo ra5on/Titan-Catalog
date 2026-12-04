@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: ai
 name: Murmur
-version: 0.15.4-de.1
+version: 0.16.0-de.1
 tagline: Ein schönes Zuhause für deine Hermes-Agenten, auf Deutsch
 description: |-
   Murmur ist ein ruhiges, schönes Zuhause für deine Hermes-Agenten. Öffne es auf dem Smartphone oder Computer und sprich einfach los. Hermes ist schon eingebaut, du musst nichts weiter installieren.
@@ -39,7 +39,7 @@ description: |-
   Ruf deine Agenten an und sprich laut mit ihnen, mit Stimmen auf deinem Titan, über deinen ChatGPT-Tarif oder von OpenAI oder ElevenLabs. Anrufe brauchen eine sichere Verbindung, deshalb öffnet sich Murmur beim Start über HTTPS neu. Vorlesen funktioniert überall.
 
   Diese Fassung ist Murmur von Umbrel mit einer deutschen Oberfläche von Titan. Texte, die neu hinzukommen, erscheinen auf Englisch, bis sie übersetzt sind. Was du und deine Agenten schreiben, bleibt unverändert.
-releaseNotes: Murmur 0.15.4 von Umbrel mit deutscher Oberfläche von Titan. Deine Agenten, Chats, Erinnerungen und Einstellungen bleiben erhalten.
+releaseNotes: Murmur 0.16.0 von Umbrel mit deutscher Oberfläche von Titan. Deine Agenten, Chats, Erinnerungen und Einstellungen bleiben erhalten.
 developer: Umbrel
 website: https://umbrel.com
 dependencies: []

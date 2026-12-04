@@ -10,7 +10,7 @@ services:
       PROXY_AUTH_WHITELIST: "/manifest.webmanifest,/favicon.svg,/icon.svg,/icon-192.png,/icon-512.png,/icon-maskable-512.png,/apple-touch-icon.png"
 
   web:
-    image: ghcr.io/ra5on/murmur-de:0.15.4-de.1@sha256:fe9935b1105fce74431d1ae081235d697cdccdc11e6391acf4be29d6b0eed838
+    image: ghcr.io/ra5on/murmur-de:0.16.0-de.1@sha256:af64203b4b2233b318462f48e7671ea63b7ef6794ef595e4148f95cfa0961020
     user: "1000:1000"
     init: true
     restart: on-failure
@@ -32,7 +32,7 @@ services:
   # gated by a username and password only Murmur knows. Its data (and the API
   # keys in its .env) has its own folder, which Murmur's container can't see.
   hermes:
-    image: ghcr.io/getumbrel/hermes-agent-umbrel:v0.23.5@sha256:16d0aeb93e0289de7050cf5de2d405aeaa0083d94794309d8fefe1d4ff548734
+    image: ghcr.io/getumbrel/hermes-agent-umbrel:v0.23.5-2@sha256:09c53eb0c547e31cce0757eeb4bb4bf489e0ff93da5d6af3b1aaa3b9cb6252a4
     restart: on-failure
     stop_grace_period: 1m
     volumes:
